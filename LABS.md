@@ -45,7 +45,7 @@ and expects `$ is character $`, `0 is character 0`, `4d2 is integer 1234…`, `4
 **Do:** (a) record per-process statistics and print them when a process ends:
 `[INFO] process 6 terminated after 0 timer interrupts, turnaround time: 17ms, response time: 13ms, CPU time: 1ms`
 (b) implement the 5-level MLFQ (`mlfq_update_level`, `mlfq_reset_level`, and the loop in `proc_yield`).
-**The grader runs** (choosing `1`, software TLB): `echo Hello`, `ls`, `loop 300 silent`, `loop 300`, and expects one statistics line per command; then `loop &`, `loop &`, `ls`, and expects `ls` to answer within a few seconds while two loops run (MLFQ), then `killall`.
+**The grader runs** (choosing `1`, software TLB): `echo Hello`, `ls`, `loop 300 silent`, `loop 300`, and expects one statistics line per command; then `loop &`, `loop &`, `ls`, and expects `ls` to answer within a few seconds while two loops run, then `killall`. (Round-robin also passes this; your MLFQ code is checked in the review and the viva.)
 **Explain:** (1) Why does `loop 500` get almost no timer interrupts while `loop 500 silent` gets many, at a similar CPU time? (2) Which MLFQ rule keeps the shell responsive, and which rule prevents starvation? (3) What does `trap_entry` do with `mscratch`, and why?
 
 ## Lab 4: System calls and protection (P3), branch `main`
@@ -64,7 +64,7 @@ and expects `$ is character $`, `0 is character 0`, `4d2 is integer 1234…`, `4
 ## Lab 6: File system (P6), branch `main`
 **Learn:** inodes, the inode-store interface (`getsize`, `setsize`, `read`, `write`), directories as files, `mkfs`, a FAT-like linked-list layout.
 **Do:** implement the linked-list file system in `library/file/file0.c` and set `FILESYS = 0` in the `Makefile`. Test it with **tiny-test** (<https://github.com/yhzhang0128/tiny-test>) and your own trace files in `tests/`.
-**The grader runs** `make qemu` with your file system: `ls`, `cat README`, `echo Hello`, `cd /bin`, `ls`, and expects the normal outputs; it also builds your `file0.c` in tiny-test and runs your `tests/*.txt` traces.
+**The grader runs** `make qemu` with your file system: `ls`, `cat README`, `echo Hello`, `cd ..`, `cd ..`, `cd bin`, `ls`, and expects the normal outputs (the last `ls` lists the commands in `/bin`); it also builds your `file0.c` in tiny-test and runs your `tests/*.txt` traces.
 **Explain:** (1) Draw your on-disk layout: where are the inode table, the free list and the data blocks? (2) What happens to the free list when a file shrinks (`setsize`)? (3) Which of your trace tests covers a corner case, and which corner case?
 
 ## Bonus: I/O device driver (P5)
