@@ -1,0 +1,19 @@
+{
+  "version": "2.0.0",
+  "options": { "env": { "PATH": "${env:HOME}/.local/xpack/xpack-riscv-none-elf-gcc-14.2.0-3/bin:${env:PATH}" } },
+  "tasks": [
+    { "label": "egos: build", "type": "shell", "command": "make", "group": { "kind": "build", "isDefault": true }, "problemMatcher": "$gcc" },
+    { "label": "egos: run in QEMU", "type": "shell", "command": "make qemu", "problemMatcher": [],
+      "detail": "Quit QEMU with Ctrl+a then x" },
+    {
+      "label": "egos: start QEMU for GDB",
+      "type": "shell",
+      "isBackground": true,
+      "command": "make qemu QEMU='qemu-system-riscv32 -s -S'",
+      "problemMatcher": {
+        "pattern": { "regexp": "^__never_matches__$" },
+        "background": { "activeBegins": true, "beginsPattern": ".", "endsPattern": "qemu-system-riscv32 -s -S" }
+      }
+    }
+  ]
+}
