@@ -38,7 +38,7 @@ grep -q "xpack-riscv-none-elf-gcc-$VER/bin" "$HOME/.bashrc" 2>/dev/null || {
 echo "3. Build and boot this branch ($(git rev-parse --abbrev-ref HEAD 2>/dev/null))"
 if [ -f hello.c ] || [ -f thread.c ]; then
   make >/dev/null 2>&1 || bad "a successful build" "run make to see the error"
-  ok "built $(ls *.bin)"
+  if [ -f thread.c ]; then ok "built thread.bin"; else ok "built hello.bin"; fi
   echo "Ready: run 'make qemu' (quit QEMU with Ctrl+a then x)."
 else
   make install >/dev/null 2>&1 || bad "a successful build" "run make install to see the error"
