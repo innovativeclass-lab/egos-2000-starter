@@ -11,11 +11,11 @@ sudo apt install qemu-system-misc build-essential git curl
 On Windows, install WSL2 with Ubuntu 24.04, and VS Code's **WSL** extension. Install **VS Code** with the **C/C++** extension.
 
 ## 2. Your repository (one per team)
-1. On GitHub, open the course starter repository and press **Use this template → Create a new repository**. **Tick "Include all branches"** (you need `hello`, `thread` and `main`). Name it `egos-<teamname>` and make it **Private**.
+1. Open the course starter repository, **<https://github.com/innovativeclass-lab/egos-2000-starter>**, and press **Use this template → Create a new repository**. **Tick "Include all branches"** — you need `hello`, `thread` and `main`, and without it you get only `main`. Name it `egos-<teamname>` and make it **Private**.
 2. **Settings → Collaborators:** add your teammates and your teacher.
 3. Every member:
    ```sh
-   git clone https://github.com/<owner>/egos-<teamname>.git && cd egos-<teamname>
+   git clone https://github.com/<owner>/egos-<teamname>.git && cd egos-<teamname>   # <owner> = whoever created the repo in step 1
    sh setup.sh        # installs the RISC-V compiler in ~/.local (no sudo), builds and boots
    code .
    ```
