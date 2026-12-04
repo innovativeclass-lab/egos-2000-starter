@@ -9,6 +9,19 @@ DIR="$HOME/.local/xpack/xpack-riscv-none-elf-gcc-$VER"
 SHA_X64=f574415b63f12b09bdd3475223ab492a465d23810646c90c13a4c3b676c83503
 ok() { echo "  ok   $1"; }
 bad() { echo "  MISSING $1"; echo "        $2"; exit 1; }
+# Did the terminal that ran this script already have the compiler on its PATH?
+# If not, that terminal must reload ~/.bashrc before make can find it.
+RELOAD=0; command -v riscv-none-elf-gcc >/dev/null || RELOAD=1
+ready() {
+  if [ $RELOAD = 1 ]; then
+    printf '\n\033[1;33m>>> ONE MORE STEP: this terminal cannot see the compiler yet. Run:\033[0m\n'
+    printf '\033[1;33m>>>     source ~/.bashrc\033[0m\n'
+    printf '\033[1;33m>>> (or open a new terminal). Otherwise make says "riscv-none-elf-gcc: not found".\033[0m\n\n'
+    echo "Then: run 'make qemu' (quit QEMU with Ctrl+a then x)."
+  else
+    echo "Ready: run 'make qemu' (quit QEMU with Ctrl+a then x)."
+  fi
+}
 
 echo "1. QEMU and tools"
 command -v qemu-system-riscv32 >/dev/null || bad qemu-system-riscv32 "sudo apt install qemu-system-misc"
@@ -31,15 +44,14 @@ if [ ! -x "$DIR/bin/riscv-none-elf-gcc" ]; then
 fi
 export PATH="$DIR/bin:$PATH"
 ok "$(riscv-none-elf-gcc --version | head -1)"
-case ":$PATH:" in *":$DIR/bin:"*) ;; esac
 grep -q "xpack-riscv-none-elf-gcc-$VER/bin" "$HOME/.bashrc" 2>/dev/null || {
-  echo "export PATH=\"$DIR/bin:\$PATH\"" >> "$HOME/.bashrc"; echo "  added the compiler to PATH in ~/.bashrc (open a new terminal)"; }
+  echo "export PATH=\"$DIR/bin:\$PATH\"" >> "$HOME/.bashrc"; echo "  added the compiler to PATH in ~/.bashrc"; }
 
 echo "3. Build and boot this branch ($(git rev-parse --abbrev-ref HEAD 2>/dev/null))"
 if [ -f hello.c ] || [ -f thread.c ]; then
   make >/dev/null 2>&1 || bad "a successful build" "run make to see the error"
   if [ -f thread.c ]; then ok "built thread.bin"; else ok "built hello.bin"; fi
-  echo "Ready: run 'make qemu' (quit QEMU with Ctrl+a then x)."
+  ready
 else
   make install >/dev/null 2>&1 || bad "a successful build" "run make install to see the error"
   ok "built tools/egos.bin and tools/disk.img"
@@ -48,5 +60,5 @@ else
   else
     echo "  NOTE: could not confirm the boot automatically; run 'make qemu' and press 1"
   fi
-  echo "Ready: run 'make qemu' (quit QEMU with Ctrl+a then x)."
+  ready
 fi
