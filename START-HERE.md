@@ -17,6 +17,7 @@ On Windows, install WSL2 with Ubuntu 24.04, and VS Code's **WSL** extension. Ins
    ```sh
    git clone https://github.com/<owner>/egos-<teamname>.git && cd egos-<teamname>   # <owner> = whoever created the repo in step 1
    sh setup.sh        # installs the RISC-V compiler in ~/.local (no sudo), builds and boots
+   source ~/.bashrc   # IMPORTANT, once: lets this terminal find the new compiler (or open a new terminal)
    code .
    ```
 4. Fill in [TEAM.md](TEAM.md) and commit it.
